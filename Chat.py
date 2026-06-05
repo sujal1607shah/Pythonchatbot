@@ -1,6 +1,9 @@
+from dotenv import load_dotenv
 from groq import Groq
+import os
 
-client = Groq(api_key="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")
+load_dotenv()
+client = Groq(api_key=os.getenv("GROQ_API_KEY"))
 
 def generate_response(prompt):
     chat_completion = client.chat.completions.create(
